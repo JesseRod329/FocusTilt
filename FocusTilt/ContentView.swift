@@ -92,7 +92,7 @@ struct ContentView: View {
         .onDisappear {
             tiltManager.stopMonitoring()
         }
-        .onChange(of: tiltManager.tiltState) { newState in
+        .onChange(of: tiltManager.tiltState) { _, newState in
             handleTiltChange(newState)
         }
         .sheet(isPresented: $showingSettings) {
