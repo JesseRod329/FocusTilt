@@ -1,0 +1,19 @@
+name: FocusTilt
+targets:
+  FocusTilt:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: FocusTilt
+    settings:
+      PRODUCT_NAME: FocusTilt
+      PRODUCT_BUNDLE_IDENTIFIER: com.yourname.focustilt
+      INFOPLIST_FILE: FocusTilt/Info.plist
+      CODE_SIGN_STYLE: Automatic
+      CURRENT_PROJECT_VERSION: 1
+      MARKETING_VERSION: 1.0
+      SWIFT_VERSION: "5.0"
+      ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+      ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+      GENERATE_INFOPLIST_FILE: YES

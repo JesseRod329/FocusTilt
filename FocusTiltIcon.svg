@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Background -->
+  <rect width="1024" height="1024" rx="180" fill="#1a1a2e"/>
+  
+  <!-- Gradient Definitions -->
+  <defs>
+    <linearGradient id="workGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF6B35"/>
+      <stop offset="100%" stop-color="#FF8C42"/>
+    </linearGradient>
+    <linearGradient id="breakGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4ECDC4"/>
+      <stop offset="100%" stop-color="#6EE7DE"/>
+    </linearGradient>
+    <linearGradient id="clockGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF6B35"/>
+      <stop offset="50%" stop-color="#7B68EE"/>
+      <stop offset="100%" stop-color="#4ECDC4"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Outer Ring - Split Circle -->
+  <circle cx="512" cy="512" r="380" fill="none" stroke="url(#workGradient)" stroke-width="40"/>
+  
+  <!-- Bottom Half (Break) -->
+  <path d="M 512 892 A 380 380 0 0 1 512 132" fill="none" stroke="url(#breakGradient)" stroke-width="40"/>
+  
+  <!-- Inner Clock Face -->
+  <circle cx="512" cy="512" r="300" fill="#ffffff" fill-opacity="0.95"/>
+  
+  <!-- Clock Markers -->
+  <g fill="#1a1a2e">
+    <!-- 12 o'clock -->
+    <rect x="502" y="242" width="20" height="60" rx="10"/>
+    <!-- 3 o'clock -->
+    <rect x="762" y="502" width="60" height="20" rx="10"/>
+    <!-- 6 o'clock -->
+    <rect x="502" y="722" width="20" height="60" rx="10"/>
+    <!-- 9 o'clock -->
+    <rect x="202" y="502" width="60" height="20" rx="10"/>
+  </g>
+  
+  <!-- Hour Hand -->
+  <rect x="497" y="280" width="30" height="180" rx="15" fill="#1a1a2e"/>
+  
+  <!-- Minute Hand -->
+  <rect x="497" y="320" width="30" height="240" rx="15" fill="#FF6B35"/>
+  
+  <!-- Center Dot -->
+  <circle cx="512" cy="512" r="25" fill="#1a1a2e"/>
+  
+  <!-- Tilt Arrows -->
+  <g fill="none" stroke="#ffffff" stroke-width="25" stroke-linecap="round">
+    <!-- Up Arrow (Face Up) -->
+    <path d="M 512 120 L 512 180"/>
+    <path d="M 472 150 L 512 110 L 552 150"/>
+    <!-- Down Arrow (Face Down) -->
+    <path d="M 512 844 L 512 784"/>
+    <path d="M 472 814 L 512 854 L 552 814"/>
+  </g>
+  
+  <!-- Small Decorative Dots -->
+  <circle cx="512" cy="212" r="12" fill="#FF6B35"/>
+  <circle cx="512" cy="812" r="12" fill="#4ECDC4"/>
+</svg>
