@@ -17,8 +17,8 @@
   <!-- Background with gradient -->
   <rect width="1024" height="1024" rx="224" fill="url(#bgGrad)"/>
   
-  <!-- Glassmorphism Timer Circle -->
-  <circle cx="512" cy="512" r="340" fill="url(#timerGrad)" fill-opacity="0.95"/>
+  <!-- Timer Circle -->
+  <circle cx="512" cy="512" r="340" fill="url(#timerGrad)"/>
   
   <!-- Clock Markers - Minimal -->
   <g fill="#1c1c1e">
@@ -40,8 +40,8 @@
   <circle cx="512" cy="512" r="28" fill="#1c1c1e"/>
   <circle cx="512" cy="512" r="12" fill="#ffffff"/>
   
-  <!-- Subtle Tilt Arrows -->
-  <g stroke="#ffffff" stroke-width="24" stroke-linecap="round" opacity="0.3">
+  <!-- Tilt Arrows -->
+  <g stroke="#ffffff" stroke-width="24" stroke-linecap="round">
     <path d="M 512 160 L 512 200"/>
     <path d="M 480 180 L 512 150 L 544 180" fill="none"/>
     <path d="M 512 864 L 512 824"/>
