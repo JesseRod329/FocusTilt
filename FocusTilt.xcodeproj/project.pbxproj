@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 63;
+	objectVersion = 77;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -11,15 +11,17 @@
 		66553C9792B5C7E972DB16B0 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6D99D389B40964B380D3973 /* ContentView.swift */; };
 		8D13EF3D0840F1D00681331E /* TiltManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4F2738826D437DB1CB1A97 /* TiltManager.swift */; };
 		C9B3B6A6584BC50E80635B4A /* TimerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 458F43B7B1C62267FF58358D /* TimerViewModel.swift */; };
+		D4645110EF56901CC4C9EE6B /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34A99740A1009802385598DC /* SettingsView.swift */; };
 		E26945563DB69FD69BC8696A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 350F92868D0A1650BEE69254 /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		34A99740A1009802385598DC /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		350F92868D0A1650BEE69254 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		458F43B7B1C62267FF58358D /* TimerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerViewModel.swift; sourceTree = "<group>"; };
 		62413040E3CDAA33FDF16531 /* FocusTiltApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusTiltApp.swift; sourceTree = "<group>"; };
 		7C4F2738826D437DB1CB1A97 /* TiltManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TiltManager.swift; sourceTree = "<group>"; };
-		D1F49D3B6246EB8F1550EA8E /* FocusTilt.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FocusTilt.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D1F49D3B6246EB8F1550EA8E /* FocusTilt.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = FocusTilt.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		D6D99D389B40964B380D3973 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		ECFF4E51B1A06EBB00311888 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -48,6 +50,7 @@
 				D6D99D389B40964B380D3973 /* ContentView.swift */,
 				62413040E3CDAA33FDF16531 /* FocusTiltApp.swift */,
 				ECFF4E51B1A06EBB00311888 /* Info.plist */,
+				34A99740A1009802385598DC /* SettingsView.swift */,
 				7C4F2738826D437DB1CB1A97 /* TiltManager.swift */,
 				458F43B7B1C62267FF58358D /* TimerViewModel.swift */,
 			);
@@ -99,6 +102,7 @@
 			);
 			mainGroup = 482E258FB443BCFE999DFFD5;
 			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
@@ -125,6 +129,7 @@
 			files = (
 				66553C9792B5C7E972DB16B0 /* ContentView.swift in Sources */,
 				3D90654C9E9FF82854519AB6 /* FocusTiltApp.swift in Sources */,
+				D4645110EF56901CC4C9EE6B /* SettingsView.swift in Sources */,
 				8D13EF3D0840F1D00681331E /* TiltManager.swift in Sources */,
 				C9B3B6A6584BC50E80635B4A /* TimerViewModel.swift in Sources */,
 			);
@@ -141,7 +146,6 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 594DG4D7YR;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = FocusTilt/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
@@ -150,7 +154,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.jesseame.focustilt;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yourname.focustilt;
 				PRODUCT_NAME = FocusTilt;
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 5.0;
@@ -283,7 +287,6 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 594DG4D7YR;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = FocusTilt/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
@@ -292,7 +295,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.jesseame.focustilt;
+				PRODUCT_BUNDLE_IDENTIFIER = com.yourname.focustilt;
 				PRODUCT_NAME = FocusTilt;
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 5.0;
