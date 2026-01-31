@@ -7,7 +7,7 @@ targets:
     sources:
       - path: FocusTilt
     settings:
-      PRODUCT_NAME: FocusTilt
+      PRODUCT_NAME: "Focus Tilt"
       PRODUCT_BUNDLE_IDENTIFIER: com.yourname.focustilt
       INFOPLIST_FILE: FocusTilt/Info.plist
       CODE_SIGN_STYLE: Automatic
