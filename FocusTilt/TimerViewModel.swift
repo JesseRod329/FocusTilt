@@ -83,14 +83,18 @@ class TimerViewModel: ObservableObject {
         isRunning ? pauseTimer() : startTimer()
     }
     
-    // MARK: - Private Methods
-    
-    private func getDurationForCurrentMode() -> TimeInterval {
+    // MARK: - Duration Helpers
+
+    func getDurationForMode(_ mode: TimerMode) -> TimeInterval {
         switch mode {
         case .work: return workDuration
         case .shortBreak: return breakDuration
         case .longBreak: return longBreakDuration
         }
+    }
+
+    private func getDurationForCurrentMode() -> TimeInterval {
+        getDurationForMode(mode)
     }
     
     private func timerComplete() {

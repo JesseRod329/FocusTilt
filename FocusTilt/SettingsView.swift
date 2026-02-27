@@ -3,168 +3,217 @@ import AVFoundation
 
 struct SettingsView: View {
     @ObservedObject var timerVM: TimerViewModel
-    @Environment(\.dismiss) private var dismiss
-    
+    @Environment(\.horizontalSizeClass) private var sizeClass
+
     var body: some View {
-        NavigationView {
-            Form {
-                // MARK: - Timer Durations
-                Section(header: Text("TIMER DURATIONS")) {
-                    Stepper(value: $timerVM.workDuration, in: 60...3600, step: 60) {
-                        HStack {
-                            Text("Work Duration")
-                            Spacer()
-                            Text("\(Int(timerVM.workDuration / 60)) min")
-                                .foregroundColor(.secondary)
-                        }
-                    }
-                    
-                    Stepper(value: $timerVM.breakDuration, in: 60...1800, step: 60) {
-                        HStack {
-                            Text("Short Break")
-                            Spacer()
-                            Text("\(Int(timerVM.breakDuration / 60)) min")
-                                .foregroundColor(.secondary)
-                        }
-                    }
-                    
-                    Stepper(value: $timerVM.longBreakDuration, in: 300...3600, step: 300) {
-                        HStack {
-                            Text("Long Break")
-                            Spacer()
-                            Text("\(Int(timerVM.longBreakDuration / 60)) min")
-                                .foregroundColor(.secondary)
-                        }
-                    }
-                    
-                    Stepper(value: $timerVM.sessionsBeforeLongBreak, in: 2...8) {
-                        HStack {
-                            Text("Sessions Before Long Break")
-                            Spacer()
-                            Text("\(timerVM.sessionsBeforeLongBreak)")
-                                .foregroundColor(.secondary)
-                        }
-                    }
+        ZStack {
+            Color.deepNavy.ignoresSafeArea()
+
+            ScrollView {
+                VStack(spacing: FTSpacing.md) {
+                    Text("SETTINGS")
+                        .font(FTFont.sectionHeader)
+                        .tracking(1.5)
+                        .foregroundStyle(.white.opacity(0.5))
+                        .padding(.top, FTSpacing.xl)
+
+                    timerDurationsSection
+                    soundSection
+                    themeSection
+                    feedbackSection
+                    aboutSection
+
+                    Spacer(minLength: 100)
                 }
-                
-                // MARK: - Alarm Sounds
-                Section(header: Text("ALARM SOUND")) {
-                    Picker("Sound", selection: $timerVM.selectedSound) {
-                        ForEach(TimerViewModel.AlarmSound.allCases, id: \.self) { sound in
-                            Text(sound.rawValue).tag(sound)
-                        }
-                    }
-                    .pickerStyle(.menu)
-                    
-                    Button("Test Sound") {
-                        if let soundID = timerVM.selectedSound.systemSoundID {
+                .padding(.horizontal)
+                .frame(maxWidth: FTLayout.maxContentWidth)
+                .frame(maxWidth: .infinity)
+            }
+        }
+    }
+
+    // MARK: - Timer Durations
+
+    private var timerDurationsSection: some View {
+        settingsCard(title: "TIMER DURATIONS") {
+            VStack(spacing: FTSpacing.sm) {
+                durationRow(label: "Work", value: $timerVM.workDuration, range: 60...3600, step: 60)
+                Divider().overlay(Color.white.opacity(0.1))
+                durationRow(label: "Short Break", value: $timerVM.breakDuration, range: 60...1800, step: 60)
+                Divider().overlay(Color.white.opacity(0.1))
+                durationRow(label: "Long Break", value: $timerVM.longBreakDuration, range: 300...3600, step: 300)
+                Divider().overlay(Color.white.opacity(0.1))
+                HStack {
+                    Text("Sessions Before Long Break")
+                        .font(FTFont.bodyText)
+                        .foregroundStyle(.white)
+                    Spacer()
+                    Stepper("\(timerVM.sessionsBeforeLongBreak)", value: $timerVM.sessionsBeforeLongBreak, in: 2...8)
+                        .foregroundStyle(.white)
+                        .labelsHidden()
+                    Text("\(timerVM.sessionsBeforeLongBreak)")
+                        .font(.system(size: 16, weight: .semibold, design: .rounded))
+                        .foregroundStyle(Color.focusOrange)
+                        .frame(width: 24)
+                }
+            }
+        }
+    }
+
+    private func durationRow(label: String, value: Binding<TimeInterval>, range: ClosedRange<TimeInterval>, step: TimeInterval) -> some View {
+        HStack {
+            Text(label)
+                .font(FTFont.bodyText)
+                .foregroundStyle(.white)
+            Spacer()
+            Stepper("\(Int(value.wrappedValue / 60)) min", value: value, in: range, step: step)
+                .labelsHidden()
+            Text("\(Int(value.wrappedValue / 60)) min")
+                .font(.system(size: 16, weight: .semibold, design: .rounded))
+                .foregroundStyle(Color.focusOrange)
+                .frame(width: 60, alignment: .trailing)
+        }
+    }
+
+    // MARK: - Sound
+
+    private var soundSection: some View {
+        settingsCard(title: "ALARM SOUND") {
+            VStack(spacing: FTSpacing.xxs) {
+                ForEach(TimerViewModel.AlarmSound.allCases, id: \.self) { sound in
+                    Button(action: {
+                        timerVM.selectedSound = sound
+                        if let soundID = sound.systemSoundID {
                             AudioServicesPlaySystemSound(soundID)
                         }
-                    }
-                    .disabled(timerVM.selectedSound == .none)
-                }
-                
-                // MARK: - Theme
-                Section(header: Text("APPEARANCE")) {
-                    Picker("Theme", selection: $timerVM.selectedTheme) {
-                        ForEach(TimerViewModel.AppTheme.allCases, id: \.self) { theme in
-                            Text(theme.rawValue).tag(theme)
+                    }) {
+                        HStack {
+                            Image(systemName: timerVM.selectedSound == sound ? "checkmark.circle.fill" : "circle")
+                                .foregroundStyle(timerVM.selectedSound == sound ? Color.focusOrange : Color.white.opacity(0.3))
+                            Text(sound.rawValue)
+                                .font(FTFont.bodyText)
+                                .foregroundStyle(.white)
+                            Spacer()
+                            if sound != .none {
+                                Image(systemName: "speaker.wave.2.fill")
+                                    .font(.caption)
+                                    .foregroundStyle(.white.opacity(0.3))
+                            }
                         }
+                        .padding(.vertical, FTSpacing.xxs)
                     }
-                    .pickerStyle(.menu)
-                    
-                    // Theme preview
-                    HStack(spacing: 12) {
-                        ForEach([Color.orange, Color.teal, Color.pink, Color.green, Color.cyan], id: \.self) { color in
+                }
+            }
+        }
+    }
+
+    // MARK: - Theme
+
+    private var themeSection: some View {
+        settingsCard(title: "THEME") {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 80))], spacing: FTSpacing.xs) {
+                ForEach(TimerViewModel.AppTheme.allCases, id: \.self) { theme in
+                    let colors = ModeColors.forMode(.work, theme: theme)
+                    Button(action: { timerVM.selectedTheme = theme }) {
+                        VStack(spacing: FTSpacing.xxs) {
                             Circle()
-                                .fill(color)
-                                .frame(width: 30, height: 30)
+                                .fill(
+                                    LinearGradient(
+                                        colors: [colors.primary, colors.secondary],
+                                        startPoint: .topLeading,
+                                        endPoint: .bottomTrailing
+                                    )
+                                )
+                                .frame(width: 44, height: 44)
+                                .overlay(
+                                    Circle()
+                                        .stroke(Color.white, lineWidth: timerVM.selectedTheme == theme ? 2 : 0)
+                                )
+                            Text(theme.rawValue)
+                                .font(FTFont.caption)
+                                .foregroundStyle(.white.opacity(0.7))
                         }
                     }
-                    .padding(.vertical, 8)
                 }
-                
-                // MARK: - Feedback
-                Section(header: Text("FEEDBACK")) {
-                    Toggle("Haptic Feedback", isOn: $timerVM.hapticEnabled)
-                    
-                    Toggle("Auto-start Next Timer", isOn: .constant(true))
-                        .disabled(true)
+            }
+        }
+    }
+
+    // MARK: - Feedback
+
+    private var feedbackSection: some View {
+        settingsCard(title: "FEEDBACK") {
+            Toggle(isOn: $timerVM.hapticEnabled) {
+                Text("Haptic Feedback")
+                    .font(FTFont.bodyText)
+                    .foregroundStyle(.white)
+            }
+            .tint(Color.focusOrange)
+        }
+    }
+
+    // MARK: - About
+
+    private var aboutSection: some View {
+        settingsCard(title: "ABOUT") {
+            VStack(spacing: FTSpacing.xs) {
+                HStack {
+                    Text("Version")
+                        .font(FTFont.bodyText)
+                        .foregroundStyle(.white)
+                    Spacer()
+                    Text("2.0.0")
+                        .font(FTFont.bodyText)
+                        .foregroundStyle(.white.opacity(0.5))
                 }
-                
-                // MARK: - Statistics
-                Section(header: Text("STATISTICS")) {
-                    StatRow(title: "Completed Sessions", value: "\(timerVM.completedSessions)")
-                    StatRow(title: "Current Streak", value: "\(timerVM.currentSessionStreak)/\(timerVM.sessionsBeforeLongBreak)")
-                    StatRow(title: "Focus Time Today", value: "\(timerVM.completedSessions * Int(timerVM.workDuration / 60)) min")
-                }
-                
-                // MARK: - About
-                Section(header: Text("ABOUT")) {
+                Divider().overlay(Color.white.opacity(0.1))
+                Link(destination: URL(string: "https://focustilt.app/privacy")!) {
                     HStack {
-                        Text("Version")
+                        Text("Privacy Policy")
+                            .font(FTFont.bodyText)
+                            .foregroundStyle(.white)
                         Spacer()
-                        Text("1.0.0")
-                            .foregroundColor(.secondary)
+                        Image(systemName: "chevron.right")
+                            .foregroundStyle(.white.opacity(0.3))
                     }
-                    
-                    Link("Privacy Policy", destination: URL(string: "https://focustilt.app/privacy")!)
-                    Link("Support", destination: URL(string: "mailto:support@focustilt.app")!)
                 }
-            }
-            .navigationTitle("Settings")
-            .navigationBarTitleDisplayMode(.large)
-            .toolbar {
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    Button("Done") {
-                        dismiss()
+                Divider().overlay(Color.white.opacity(0.1))
+                Link(destination: URL(string: "mailto:support@focustilt.app")!) {
+                    HStack {
+                        Text("Support")
+                            .font(FTFont.bodyText)
+                            .foregroundStyle(.white)
+                        Spacer()
+                        Image(systemName: "chevron.right")
+                            .foregroundStyle(.white.opacity(0.3))
                     }
                 }
             }
         }
     }
-}
 
-struct StatRow: View {
-    let title: String
-    let value: String
-    
-    var body: some View {
-        HStack {
+    // MARK: - Card Helper
+
+    private func settingsCard<Content: View>(title: String, @ViewBuilder content: () -> Content) -> some View {
+        VStack(alignment: .leading, spacing: FTSpacing.xs) {
             Text(title)
-            Spacer()
-            Text(value)
-                .font(.headline)
-                .foregroundColor(.accentColor)
-        }
-    }
-}
+                .font(FTFont.sectionHeader)
+                .tracking(1.5)
+                .foregroundStyle(.white.opacity(0.5))
+                .padding(.leading, FTSpacing.xxxs)
 
-// MARK: - Sound Preview Button
-struct SoundPreviewButton: View {
-    let sound: TimerViewModel.AlarmSound
-    @Binding var selectedSound: TimerViewModel.AlarmSound
-    
-    var body: some View {
-        Button(action: {
-            selectedSound = sound
-            if let soundID = sound.systemSoundID {
-                AudioServicesPlaySystemSound(soundID)
+            VStack(spacing: 0) {
+                content()
             }
-        }) {
-            HStack {
-                Image(systemName: selectedSound == sound ? "checkmark.circle.fill" : "circle")
-                    .foregroundColor(selectedSound == sound ? .accentColor : .secondary)
-                
-                Text(sound.rawValue)
-                    .foregroundColor(.primary)
-                
-                Spacer()
-                
-                Image(systemName: "speaker.wave.2.fill")
-                    .foregroundColor(.secondary)
-                    .font(.caption)
-            }
+            .padding(FTSpacing.sm)
+            .background(
+                RoundedRectangle(cornerRadius: FTLayout.cardCornerRadius)
+                    .fill(.ultraThinMaterial)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: FTLayout.cardCornerRadius)
+                            .stroke(Color.white.opacity(0.1), lineWidth: 1)
+                    )
+            )
         }
     }
 }
