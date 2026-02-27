@@ -12,11 +12,14 @@
 		177E0D0376F7C364AF52BF96 /* GlassCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA328F2A6875CF0B398FA20E /* GlassCard.swift */; };
 		2442057D81EFF8CE2760293A /* ModeBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = F053306DC25FCAC4C9BAC428 /* ModeBadge.swift */; };
 		28D2F91509ABAF3C07DE00A5 /* CLAUDE.md in Resources */ = {isa = PBXBuildFile; fileRef = 1E0CD9314BE4D3D87E5AD561 /* CLAUDE.md */; };
+		2B4D97234105B5B65A6EFFF3 /* FocusSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB9AE58F8EE8C79142B39A4E /* FocusSession.swift */; };
 		35FE17C0E96140E9DF3716C0 /* SessionProgressDots.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F6461325ABA4AD1BF98D962 /* SessionProgressDots.swift */; };
 		3D90654C9E9FF82854519AB6 /* FocusTiltApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62413040E3CDAA33FDF16531 /* FocusTiltApp.swift */; };
 		482E05B251DD6DA01EE7A9DA /* CircularProgressRing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E2E58BE2FC0D2A3B290BF71 /* CircularProgressRing.swift */; };
 		66553C9792B5C7E972DB16B0 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6D99D389B40964B380D3973 /* ContentView.swift */; };
 		665B40CA1C4B07466F25039D /* StatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E261049F095B5162852C3C2 /* StatsView.swift */; };
+		815714117026D770A51E3B5B /* SoundManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BAF5CE6306C6A304F231D59 /* SoundManager.swift */; };
+		8A495BE211E0335857FF24FF /* UserSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 625191524FDA557D73FE0F81 /* UserSettings.swift */; };
 		8D13EF3D0840F1D00681331E /* TiltManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4F2738826D437DB1CB1A97 /* TiltManager.swift */; };
 		8E66ABA976D8FF013D7EB36C /* DesignTokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70DC3E4CBA29C04F96FD5833 /* DesignTokens.swift */; };
 		B03FC6901654BB5FD372F2FA /* TiltIndicator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE4F5926C4C2D57390387FC /* TiltIndicator.swift */; };
@@ -30,18 +33,21 @@
 		0A25350E56F2DB75F2467723 /* TimerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerView.swift; sourceTree = "<group>"; };
 		15FAB0729C0AF7996303E6DF /* Animations.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Animations.swift; sourceTree = "<group>"; };
 		1E0CD9314BE4D3D87E5AD561 /* CLAUDE.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = CLAUDE.md; sourceTree = "<group>"; };
+		2BAF5CE6306C6A304F231D59 /* SoundManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundManager.swift; sourceTree = "<group>"; };
 		30DDD7DCA81653FF0463A448 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		34A99740A1009802385598DC /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		350F92868D0A1650BEE69254 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		458F43B7B1C62267FF58358D /* TimerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerViewModel.swift; sourceTree = "<group>"; };
 		5E261049F095B5162852C3C2 /* StatsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsView.swift; sourceTree = "<group>"; };
 		62413040E3CDAA33FDF16531 /* FocusTiltApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusTiltApp.swift; sourceTree = "<group>"; };
+		625191524FDA557D73FE0F81 /* UserSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserSettings.swift; sourceTree = "<group>"; };
 		6BE4F5926C4C2D57390387FC /* TiltIndicator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TiltIndicator.swift; sourceTree = "<group>"; };
 		6F6461325ABA4AD1BF98D962 /* SessionProgressDots.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionProgressDots.swift; sourceTree = "<group>"; };
 		70DC3E4CBA29C04F96FD5833 /* DesignTokens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignTokens.swift; sourceTree = "<group>"; };
 		7C4F2738826D437DB1CB1A97 /* TiltManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TiltManager.swift; sourceTree = "<group>"; };
 		9E2E58BE2FC0D2A3B290BF71 /* CircularProgressRing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CircularProgressRing.swift; sourceTree = "<group>"; };
 		AA328F2A6875CF0B398FA20E /* GlassCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassCard.swift; sourceTree = "<group>"; };
+		BB9AE58F8EE8C79142B39A4E /* FocusSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusSession.swift; sourceTree = "<group>"; };
 		D1F49D3B6246EB8F1550EA8E /* FocusTilt.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = FocusTilt.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		D6D99D389B40964B380D3973 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		ECFF4E51B1A06EBB00311888 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -59,6 +65,15 @@
 				6BE4F5926C4C2D57390387FC /* TiltIndicator.swift */,
 			);
 			path = Components;
+			sourceTree = "<group>";
+		};
+		1091C402883822E74443AE40 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				BB9AE58F8EE8C79142B39A4E /* FocusSession.swift */,
+				625191524FDA557D73FE0F81 /* UserSettings.swift */,
+			);
+			path = Models;
 			sourceTree = "<group>";
 		};
 		28A9358F8BA26BD31D2B1C20 /* Products */ = {
@@ -89,6 +104,8 @@
 				7C4F2738826D437DB1CB1A97 /* TiltManager.swift */,
 				458F43B7B1C62267FF58358D /* TimerViewModel.swift */,
 				A5CEE0B5FAA501C51ACE3842 /* Design */,
+				BF45B8750ECC0FB4FA2C4DC0 /* Managers */,
+				1091C402883822E74443AE40 /* Models */,
 				5FF1BE6125FAFA7EDB81D117 /* Views */,
 			);
 			path = FocusTilt;
@@ -112,6 +129,14 @@
 				70DC3E4CBA29C04F96FD5833 /* DesignTokens.swift */,
 			);
 			path = Design;
+			sourceTree = "<group>";
+		};
+		BF45B8750ECC0FB4FA2C4DC0 /* Managers */ = {
+			isa = PBXGroup;
+			children = (
+				2BAF5CE6306C6A304F231D59 /* SoundManager.swift */,
+			);
+			path = Managers;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -189,17 +214,20 @@
 				482E05B251DD6DA01EE7A9DA /* CircularProgressRing.swift in Sources */,
 				66553C9792B5C7E972DB16B0 /* ContentView.swift in Sources */,
 				8E66ABA976D8FF013D7EB36C /* DesignTokens.swift in Sources */,
+				2B4D97234105B5B65A6EFFF3 /* FocusSession.swift in Sources */,
 				3D90654C9E9FF82854519AB6 /* FocusTiltApp.swift in Sources */,
 				177E0D0376F7C364AF52BF96 /* GlassCard.swift in Sources */,
 				2442057D81EFF8CE2760293A /* ModeBadge.swift in Sources */,
 				0A3230E784DD60A674398201 /* OnboardingView.swift in Sources */,
 				35FE17C0E96140E9DF3716C0 /* SessionProgressDots.swift in Sources */,
 				D4645110EF56901CC4C9EE6B /* SettingsView.swift in Sources */,
+				815714117026D770A51E3B5B /* SoundManager.swift in Sources */,
 				665B40CA1C4B07466F25039D /* StatsView.swift in Sources */,
 				B03FC6901654BB5FD372F2FA /* TiltIndicator.swift in Sources */,
 				8D13EF3D0840F1D00681331E /* TiltManager.swift in Sources */,
 				F0571EA95D1B7C5025583C23 /* TimerView.swift in Sources */,
 				C9B3B6A6584BC50E80635B4A /* TimerViewModel.swift in Sources */,
+				8A495BE211E0335857FF24FF /* UserSettings.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

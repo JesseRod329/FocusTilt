@@ -1,6 +1,7 @@
 import SwiftUI
 import Combine
 import AVFoundation
+import SwiftData
 
 class TimerViewModel: ObservableObject {
     @Published var timeRemaining: TimeInterval = 25 * 60
@@ -15,9 +16,9 @@ class TimerViewModel: ObservableObject {
     @Published var longBreakDuration: TimeInterval = 15 * 60
     @Published var sessionsBeforeLongBreak = 4
     @Published var currentSessionStreak = 0
-    
+
     enum TimerMode: String { case work, shortBreak, longBreak }
-    
+
     enum AlarmSound: String, CaseIterable {
         case digital = "Digital"
         case bell = "Bell"
@@ -25,7 +26,7 @@ class TimerViewModel: ObservableObject {
         case retro = "Retro"
         case zen = "Zen"
         case none = "None"
-        
+
         var systemSoundID: SystemSoundID? {
             switch self {
             case .digital: return 1005
@@ -37,7 +38,7 @@ class TimerViewModel: ObservableObject {
             }
         }
     }
-    
+
     enum AppTheme: String, CaseIterable {
         case auto = "Auto"
         case light = "Light"
@@ -46,14 +47,68 @@ class TimerViewModel: ObservableObject {
         case ocean = "Ocean"
         case sunset = "Sunset"
     }
-    
+
     private var timer: Timer?
-    private var audioPlayer: AVAudioPlayer?
-    
+    private var sessionStartTime: Date?
+    private var modelContext: ModelContext?
+
+    // MARK: - SwiftData Integration
+
+    func configure(with modelContext: ModelContext) {
+        self.modelContext = modelContext
+        loadSettings()
+        loadSessionCount()
+    }
+
+    private func loadSettings() {
+        guard let modelContext else { return }
+        let descriptor = FetchDescriptor<UserSettings>()
+        guard let settings = try? modelContext.fetch(descriptor).first else { return }
+
+        workDuration = settings.workDuration
+        breakDuration = settings.breakDuration
+        longBreakDuration = settings.longBreakDuration
+        sessionsBeforeLongBreak = settings.sessionsBeforeLongBreak
+        selectedSound = AlarmSound(rawValue: settings.selectedSound) ?? .digital
+        selectedTheme = AppTheme(rawValue: settings.selectedTheme) ?? .auto
+        hapticEnabled = settings.hapticEnabled
+        timeRemaining = workDuration
+    }
+
+    private func loadSessionCount() {
+        guard let modelContext else { return }
+        let today = Calendar.current.startOfDay(for: Date())
+        let predicate = #Predicate<FocusSession> { session in
+            session.startTime >= today && session.mode == "work" && session.wasCompleted
+        }
+        let descriptor = FetchDescriptor<FocusSession>(predicate: predicate)
+        completedSessions = (try? modelContext.fetchCount(descriptor)) ?? 0
+    }
+
+    func saveSettings() {
+        guard let modelContext else { return }
+        let descriptor = FetchDescriptor<UserSettings>()
+        let existing = try? modelContext.fetch(descriptor).first
+
+        let settings = existing ?? UserSettings()
+        if existing == nil { modelContext.insert(settings) }
+
+        settings.workDuration = workDuration
+        settings.breakDuration = breakDuration
+        settings.longBreakDuration = longBreakDuration
+        settings.sessionsBeforeLongBreak = sessionsBeforeLongBreak
+        settings.selectedSound = selectedSound.rawValue
+        settings.selectedTheme = selectedTheme.rawValue
+        settings.hapticEnabled = hapticEnabled
+
+        try? modelContext.save()
+    }
+
     // MARK: - Timer Controls
-    
+
     func startTimer() {
         isRunning = true
+        if sessionStartTime == nil { sessionStartTime = Date() }
         timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { _ in
             if self.timeRemaining > 0 {
                 self.timeRemaining -= 1
@@ -62,27 +117,29 @@ class TimerViewModel: ObservableObject {
             }
         }
     }
-    
+
     func pauseTimer() {
         isRunning = false
         timer?.invalidate()
     }
-    
+
     func resetTimer() {
         pauseTimer()
+        sessionStartTime = nil
         timeRemaining = getDurationForCurrentMode()
     }
-    
+
     func switchMode(to newMode: TimerMode) {
         pauseTimer()
+        sessionStartTime = nil
         mode = newMode
         timeRemaining = getDurationForCurrentMode()
     }
-    
+
     func toggleTimer() {
         isRunning ? pauseTimer() : startTimer()
     }
-    
+
     // MARK: - Duration Helpers
 
     func getDurationForMode(_ mode: TimerMode) -> TimeInterval {
@@ -96,17 +153,24 @@ class TimerViewModel: ObservableObject {
     private func getDurationForCurrentMode() -> TimeInterval {
         getDurationForMode(mode)
     }
-    
+
+    // MARK: - Completion
+
     private func timerComplete() {
         pauseTimer()
-        playCompletionSound()
-        playHapticFeedback()
-        
+        SoundManager.playSound(selectedSound)
+        if hapticEnabled { SoundManager.playHaptic() }
+
+        // Record session
+        if let start = sessionStartTime {
+            recordSession(startTime: start, mode: mode, completed: true)
+        }
+        sessionStartTime = nil
+
         if mode == .work {
             completedSessions += 1
             currentSessionStreak += 1
-            
-            // Auto-switch to long break after sessionsBeforeLongBreak
+
             if currentSessionStreak >= sessionsBeforeLongBreak {
                 switchMode(to: .longBreak)
                 currentSessionStreak = 0
@@ -114,42 +178,27 @@ class TimerViewModel: ObservableObject {
                 switchMode(to: .shortBreak)
             }
         } else {
-            // After any break, go back to work
             switchMode(to: .work)
         }
     }
-    
-    private func playCompletionSound() {
-        if selectedSound == .none { return }
-        if let soundID = selectedSound.systemSoundID {
-            AudioServicesPlaySystemSound(soundID)
-        }
+
+    private func recordSession(startTime: Date, mode: TimerMode, completed: Bool) {
+        guard let modelContext else { return }
+        let session = FocusSession(
+            startTime: startTime,
+            endTime: Date(),
+            duration: getDurationForMode(mode),
+            mode: mode.rawValue,
+            wasCompleted: completed
+        )
+        modelContext.insert(session)
+        try? modelContext.save()
     }
-    
-    private func playHapticFeedback() {
-        guard hapticEnabled else { return }
-        let generator = UINotificationFeedbackGenerator()
-        generator.notificationOccurred(.success)
-    }
-    
-    // MARK: - Theme Colors
-    
+
+    // MARK: - Theme Colors (legacy compat)
+
     func getThemeColors() -> (primary: Color, secondary: Color, background: Color) {
-        switch selectedTheme {
-        case .auto:
-            return mode == .work 
-                ? (Color.orange, Color.teal, Color.black)
-                : (Color.teal, Color.orange, Color.black)
-        case .light:
-            return (Color.blue, Color.purple, Color.white)
-        case .dark:
-            return (Color.pink, Color.cyan, Color.black)
-        case .forest:
-            return (Color.green, Color.yellow, Color.black)
-        case .ocean:
-            return (Color.cyan, Color.blue, Color.black)
-        case .sunset:
-            return (Color.pink, Color.orange, Color.black)
-        }
+        let colors = ModeColors.forMode(mode, theme: selectedTheme)
+        return (colors.primary, colors.secondary, Color.deepNavy)
     }
 }

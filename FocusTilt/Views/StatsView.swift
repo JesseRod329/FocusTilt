@@ -1,9 +1,21 @@
 import SwiftUI
 import Charts
+import SwiftData
 
 struct StatsView: View {
     @ObservedObject var timerVM: TimerViewModel
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.modelContext) private var modelContext
+    @Query(sort: \FocusSession.startTime, order: .reverse) private var allSessions: [FocusSession]
+
+    private var todaysSessions: [FocusSession] {
+        let today = Calendar.current.startOfDay(for: Date())
+        return allSessions.filter { $0.startTime >= today && $0.mode == "work" && $0.wasCompleted }
+    }
+
+    private var totalFocusMinutes: Int {
+        todaysSessions.reduce(0) { $0 + Int($1.duration / 60) }
+    }
 
     var body: some View {
         ZStack {
@@ -17,18 +29,16 @@ struct StatsView: View {
                         .foregroundStyle(.white.opacity(0.5))
                         .padding(.top, FTSpacing.xl)
 
-                    // Summary cards
                     HStack(spacing: FTSpacing.sm) {
-                        statCard(title: "Sessions", value: "\(timerVM.completedSessions)", icon: "checkmark.circle.fill", color: .focusOrange)
-                        statCard(title: "Focus Time", value: "\(timerVM.completedSessions * Int(timerVM.workDuration / 60))m", icon: "clock.fill", color: .breakTeal)
+                        statCard(title: "Sessions", value: "\(todaysSessions.count)", icon: "checkmark.circle.fill", color: Color.focusOrange)
+                        statCard(title: "Focus Time", value: "\(totalFocusMinutes)m", icon: "clock.fill", color: Color.breakTeal)
                     }
 
                     HStack(spacing: FTSpacing.sm) {
-                        statCard(title: "Streak", value: "\(timerVM.currentSessionStreak)/\(timerVM.sessionsBeforeLongBreak)", icon: "flame.fill", color: .accentGold)
-                        statCard(title: "Best", value: "\(timerVM.completedSessions)", icon: "trophy.fill", color: .focusOrange)
+                        statCard(title: "Streak", value: "\(timerVM.currentSessionStreak)/\(timerVM.sessionsBeforeLongBreak)", icon: "flame.fill", color: Color.accentGold)
+                        statCard(title: "Total", value: "\(allSessions.filter { $0.mode == "work" && $0.wasCompleted }.count)", icon: "trophy.fill", color: Color.focusOrange)
                     }
 
-                    // Weekly chart placeholder
                     weeklyChart
                         .padding(.top, FTSpacing.sm)
 
@@ -107,17 +117,22 @@ struct StatsView: View {
         )
     }
 
-    // Placeholder data until SwiftData is integrated
     private var weekdayData: [(day: String, minutes: Int)] {
-        let days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
-        let today = Calendar.current.component(.weekday, from: Date())
-        // Show today's sessions, rest as 0 until persistence
-        return days.enumerated().map { index, day in
-            let adjustedIndex = (index + 2) % 7 // Monday = 0
-            if adjustedIndex == (today - 1) % 7 {
-                return (day, timerVM.completedSessions * Int(timerVM.workDuration / 60))
-            }
-            return (day, 0)
+        let calendar = Calendar.current
+        let today = Date()
+        let dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+
+        return (0..<7).map { offset in
+            let date = calendar.date(byAdding: .day, value: -(6 - offset), to: today)!
+            let startOfDay = calendar.startOfDay(for: date)
+            let endOfDay = calendar.date(byAdding: .day, value: 1, to: startOfDay)!
+            let dayIndex = calendar.component(.weekday, from: date) - 1
+
+            let minutes = allSessions
+                .filter { $0.startTime >= startOfDay && $0.startTime < endOfDay && $0.mode == "work" && $0.wasCompleted }
+                .reduce(0) { $0 + Int($1.duration / 60) }
+
+            return (dayNames[dayIndex], minutes)
         }
     }
 }

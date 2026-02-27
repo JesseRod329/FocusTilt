@@ -10,6 +10,7 @@ struct SettingsView: View {
             Color.deepNavy.ignoresSafeArea()
 
             ScrollView {
+
                 VStack(spacing: FTSpacing.md) {
                     Text("SETTINGS")
                         .font(FTFont.sectionHeader)
@@ -30,6 +31,7 @@ struct SettingsView: View {
                 .frame(maxWidth: .infinity)
             }
         }
+        .onDisappear { timerVM.saveSettings() }
     }
 
     // MARK: - Timer Durations

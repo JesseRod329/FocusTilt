@@ -1,4 +1,5 @@
 import SwiftUI
+import SwiftData
 
 @main
 struct FocusTiltApp: App {
@@ -6,5 +7,6 @@ struct FocusTiltApp: App {
         WindowGroup {
             ContentView()
         }
+        .modelContainer(for: [FocusSession.self, UserSettings.self])
     }
 }

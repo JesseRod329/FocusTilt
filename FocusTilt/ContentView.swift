@@ -1,21 +1,26 @@
 import SwiftUI
+import SwiftData
 
 struct ContentView: View {
     @StateObject private var timerVM = TimerViewModel()
     @StateObject private var tiltManager = TiltManager()
     @AppStorage("hasSeenOnboarding") private var hasSeenOnboarding = false
     @State private var selectedTab: Tab = .timer
+    @Environment(\.modelContext) private var modelContext
 
     enum Tab: String {
         case timer, stats, settings
     }
 
     var body: some View {
-        if !hasSeenOnboarding {
-            OnboardingView(hasSeenOnboarding: $hasSeenOnboarding)
-        } else {
-            mainTabView
+        Group {
+            if !hasSeenOnboarding {
+                OnboardingView(hasSeenOnboarding: $hasSeenOnboarding)
+            } else {
+                mainTabView
+            }
         }
+        .onAppear { timerVM.configure(with: modelContext) }
     }
 
     private var mainTabView: some View {
