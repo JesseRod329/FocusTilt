@@ -91,6 +91,8 @@ struct TimerView: View {
             }
         }
         .animation(FTAnimation.smooth, value: timerVM.timeRemaining)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("\(timeString(from: timerVM.timeRemaining)) remaining, \(timerVM.completedSessions) sessions completed")
     }
 
     // MARK: - Session Dots
@@ -113,18 +115,21 @@ struct TimerView: View {
                 size: 64,
                 action: { timerVM.toggleTimer() }
             )
+            .accessibilityLabel(timerVM.isRunning ? "Pause timer" : "Start timer")
             controlButton(
                 icon: "arrow.clockwise.circle.fill",
                 color: colors.secondary.opacity(0.7),
                 size: 48,
                 action: { timerVM.resetTimer() }
             )
+            .accessibilityLabel("Reset timer")
             controlButton(
                 icon: "forward.circle.fill",
                 color: colors.secondary.opacity(0.7),
                 size: 48,
                 action: { skipToNextMode() }
             )
+            .accessibilityLabel("Skip to next mode")
         }
         .padding(.vertical, FTSpacing.xs)
         .padding(.horizontal, FTSpacing.md)

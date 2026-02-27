@@ -7,8 +7,30 @@ struct SoundManager {
         AudioServicesPlaySystemSound(soundID)
     }
 
-    static func playHaptic() {
+    // MARK: - Haptic Choreography
+
+    static func hapticStart() {
+        let generator = UIImpactFeedbackGenerator(style: .medium)
+        generator.impactOccurred()
+    }
+
+    static func hapticPause() {
+        let generator = UIImpactFeedbackGenerator(style: .light)
+        generator.impactOccurred()
+    }
+
+    static func hapticComplete() {
         let generator = UINotificationFeedbackGenerator()
         generator.notificationOccurred(.success)
+    }
+
+    static func hapticModeSwitch() {
+        let generator = UIImpactFeedbackGenerator(style: .heavy)
+        generator.impactOccurred()
+    }
+
+    static func hapticReset() {
+        let generator = UIImpactFeedbackGenerator(style: .rigid)
+        generator.impactOccurred()
     }
 }

@@ -109,6 +109,7 @@ class TimerViewModel: ObservableObject {
 
     func startTimer() {
         isRunning = true
+        if hapticEnabled { SoundManager.hapticStart() }
         if sessionStartTime == nil { sessionStartTime = Date() }
         timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { _ in
             if self.timeRemaining > 0 {
@@ -124,6 +125,7 @@ class TimerViewModel: ObservableObject {
     }
 
     func pauseTimer() {
+        if isRunning && hapticEnabled { SoundManager.hapticPause() }
         isRunning = false
         timer?.invalidate()
         if #available(iOS 16.1, *) {
@@ -139,6 +141,7 @@ class TimerViewModel: ObservableObject {
 
     func resetTimer() {
         pauseTimer()
+        if hapticEnabled { SoundManager.hapticReset() }
         sessionStartTime = nil
         timeRemaining = getDurationForCurrentMode()
         if #available(iOS 16.1, *) {
@@ -149,6 +152,7 @@ class TimerViewModel: ObservableObject {
 
     func switchMode(to newMode: TimerMode) {
         pauseTimer()
+        if hapticEnabled { SoundManager.hapticModeSwitch() }
         sessionStartTime = nil
         if #available(iOS 16.1, *) {
             LiveActivityManager.shared.endActivity()
@@ -181,7 +185,7 @@ class TimerViewModel: ObservableObject {
     private func timerComplete() {
         pauseTimer()
         SoundManager.playSound(selectedSound)
-        if hapticEnabled { SoundManager.playHaptic() }
+        if hapticEnabled { SoundManager.hapticComplete() }
 
         // Record session
         if let start = sessionStartTime {
