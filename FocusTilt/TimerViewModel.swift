@@ -246,7 +246,7 @@ class TimerViewModel: ObservableObject {
     // MARK: - Widget Data
 
     private func updateWidgetData() {
-        let defaults = UserDefaults(suiteName: "group.com.focustilt")
+        let defaults = UserDefaults(suiteName: "group.com.jesserodriguez.focustilt")
         defaults?.set(mode.rawValue, forKey: "widgetMode")
         defaults?.set(timeRemaining, forKey: "widgetTimeRemaining")
         defaults?.set(isRunning, forKey: "widgetIsRunning")

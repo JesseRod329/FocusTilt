@@ -4,7 +4,7 @@ import SwiftUI
 @MainActor
 class StoreManager: ObservableObject {
     static let shared = StoreManager()
-    static let premiumProductID = "com.focustilt.premium"
+    static let premiumProductID = "com.jesserodriguez.focustilt.premium"
 
     @Published var isPremium = false
     @Published var products: [Product] = []

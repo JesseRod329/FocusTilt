@@ -6,11 +6,15 @@ targets:
     deploymentTarget: "17.0"
     sources:
       - path: FocusTilt
+        excludes:
+          - "CLAUDE.md"
+          - "**/CLAUDE.md"
     settings:
       PRODUCT_NAME: "Focus Tilt"
-      PRODUCT_BUNDLE_IDENTIFIER: com.yourname.focustilt
+      PRODUCT_BUNDLE_IDENTIFIER: com.jesserodriguez.focustilt
       INFOPLIST_FILE: FocusTilt/Info.plist
       CODE_SIGN_STYLE: Automatic
+      DEVELOPMENT_TEAM: 594DG4D7YR
       CURRENT_PROJECT_VERSION: 2
       MARKETING_VERSION: 2.0
       SWIFT_VERSION: "5.0"
@@ -26,13 +30,19 @@ targets:
     deploymentTarget: "17.0"
     sources:
       - path: FocusTiltWidget
+        excludes:
+          - "CLAUDE.md"
+          - "**/CLAUDE.md"
+          - "Info.plist"
       - path: FocusTilt/Managers/LiveActivityManager.swift
     settings:
       PRODUCT_NAME: "FocusTiltWidgetExtension"
-      PRODUCT_BUNDLE_IDENTIFIER: com.yourname.focustilt.widget
+      PRODUCT_BUNDLE_IDENTIFIER: com.jesserodriguez.focustilt.widget
       SWIFT_VERSION: "5.0"
       CODE_SIGN_STYLE: Automatic
+      DEVELOPMENT_TEAM: 594DG4D7YR
       CURRENT_PROJECT_VERSION: 2
       MARKETING_VERSION: 2.0
       GENERATE_INFOPLIST_FILE: YES
+      INFOPLIST_KEY_CFBundleDisplayName: "Focus Tilt Widget"
       INFOPLIST_KEY_NSExtension_NSExtensionPointIdentifier: com.apple.widgetkit-extension

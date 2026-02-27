@@ -10,7 +10,7 @@ struct TimerWidgetEntry: TimelineEntry {
 }
 
 struct TimerWidgetProvider: TimelineProvider {
-    private let defaults = UserDefaults(suiteName: "group.com.focustilt")
+    private let defaults = UserDefaults(suiteName: "group.com.jesserodriguez.focustilt")
 
     func placeholder(in context: Context) -> TimerWidgetEntry {
         TimerWidgetEntry(date: .now, mode: "work", timeRemaining: 25 * 60, isRunning: false, sessionsCompleted: 0)
