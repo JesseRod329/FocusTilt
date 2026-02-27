@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 77;
+	objectVersion = 63;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -93,7 +93,7 @@
 		AA328F2A6875CF0B398FA20E /* GlassCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassCard.swift; sourceTree = "<group>"; };
 		AD1CED60A4357BF19A5AE74C /* PremiumUpgradeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PremiumUpgradeView.swift; sourceTree = "<group>"; };
 		BB9AE58F8EE8C79142B39A4E /* FocusSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusSession.swift; sourceTree = "<group>"; };
-		D1F49D3B6246EB8F1550EA8E /* FocusTilt.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = FocusTilt.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D1F49D3B6246EB8F1550EA8E /* Focus Tilt.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Focus Tilt.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		D6D99D389B40964B380D3973 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		ECFF4E51B1A06EBB00311888 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		F053306DC25FCAC4C9BAC428 /* ModeBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModeBadge.swift; sourceTree = "<group>"; };
@@ -126,7 +126,7 @@
 		28A9358F8BA26BD31D2B1C20 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				D1F49D3B6246EB8F1550EA8E /* FocusTilt.app */,
+				D1F49D3B6246EB8F1550EA8E /* Focus Tilt.app */,
 				77A1209216EF286E57C51CDC /* FocusTiltWidgetExtension.appex */,
 			);
 			name = Products;
@@ -250,7 +250,7 @@
 			packageProductDependencies = (
 			);
 			productName = FocusTilt;
-			productReference = D1F49D3B6246EB8F1550EA8E /* FocusTilt.app */;
+			productReference = D1F49D3B6246EB8F1550EA8E /* Focus Tilt.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -280,7 +280,6 @@
 			);
 			mainGroup = 482E258FB443BCFE999DFFD5;
 			minimizedProjectReferenceProxies = 1;
-			preferredProjectObjectVersion = 77;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
@@ -371,6 +370,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = 594DG4D7YR;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = FocusTilt/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
@@ -536,6 +536,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = 594DG4D7YR;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = FocusTilt/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;

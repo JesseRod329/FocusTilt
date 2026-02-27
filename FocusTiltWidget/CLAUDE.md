@@ -7,5 +7,6 @@
 
 | ID | Time | T | Title | Read |
 |----|------|---|-------|------|
+| #1247 | 11:20 PM | ✅ | Committed widget extension configuration fixes to version control | ~306 |
 | #1245 | 11:18 PM | 🔴 | Added @main attribute to widget bundle entry point | ~240 |
 </claude-mem-context>
