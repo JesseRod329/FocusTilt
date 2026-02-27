@@ -13,6 +13,7 @@
 		177E0D0376F7C364AF52BF96 /* GlassCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA328F2A6875CF0B398FA20E /* GlassCard.swift */; };
 		1E4E835BA3DB439D30F30DF9 /* LiveActivityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DB8A485A82F4529E3716A2B /* LiveActivityManager.swift */; };
 		2442057D81EFF8CE2760293A /* ModeBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = F053306DC25FCAC4C9BAC428 /* ModeBadge.swift */; };
+		26B2B659B8E7B991C0753F8E /* CLAUDE.md in Resources */ = {isa = PBXBuildFile; fileRef = 67044E84EF0A5F073AE93D5B /* CLAUDE.md */; };
 		28D2F91509ABAF3C07DE00A5 /* CLAUDE.md in Resources */ = {isa = PBXBuildFile; fileRef = 1E0CD9314BE4D3D87E5AD561 /* CLAUDE.md */; };
 		2B4D97234105B5B65A6EFFF3 /* FocusSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB9AE58F8EE8C79142B39A4E /* FocusSession.swift */; };
 		35FE17C0E96140E9DF3716C0 /* SessionProgressDots.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F6461325ABA4AD1BF98D962 /* SessionProgressDots.swift */; };
@@ -79,6 +80,7 @@
 		5E261049F095B5162852C3C2 /* StatsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsView.swift; sourceTree = "<group>"; };
 		62413040E3CDAA33FDF16531 /* FocusTiltApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusTiltApp.swift; sourceTree = "<group>"; };
 		625191524FDA557D73FE0F81 /* UserSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserSettings.swift; sourceTree = "<group>"; };
+		67044E84EF0A5F073AE93D5B /* CLAUDE.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = CLAUDE.md; sourceTree = "<group>"; };
 		677866FCDCE999373BED35EB /* StoreManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreManager.swift; sourceTree = "<group>"; };
 		6BE4F5926C4C2D57390387FC /* TiltIndicator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TiltIndicator.swift; sourceTree = "<group>"; };
 		6F6461325ABA4AD1BF98D962 /* SessionProgressDots.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionProgressDots.swift; sourceTree = "<group>"; };
@@ -95,6 +97,7 @@
 		D6D99D389B40964B380D3973 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		ECFF4E51B1A06EBB00311888 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		F053306DC25FCAC4C9BAC428 /* ModeBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModeBadge.swift; sourceTree = "<group>"; };
+		F8B577B7AF4DB2E3D95F4D55 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -181,8 +184,10 @@
 		8CE3EAF969B0353670DE12C6 /* FocusTiltWidget */ = {
 			isa = PBXGroup;
 			children = (
+				67044E84EF0A5F073AE93D5B /* CLAUDE.md */,
 				941FCD0293645D2F0F2FA657 /* FocusTiltLiveActivity.swift */,
 				026EDB04B4FFA49D1CBCBEF0 /* FocusTiltWidget.swift */,
+				F8B577B7AF4DB2E3D95F4D55 /* Info.plist */,
 				A8C27FBA5A29B117862A6BCF /* Provider.swift */,
 				3496646631147A1C0F102B34 /* WidgetViews.swift */,
 			);
@@ -215,6 +220,7 @@
 			buildConfigurationList = 4A321538E958236FF30737D5 /* Build configuration list for PBXNativeTarget "FocusTiltWidgetExtension" */;
 			buildPhases = (
 				051A5F9EC291E7B62B5231E5 /* Sources */,
+				B42844A070DE3E40F1CB0DFC /* Resources */,
 			);
 			buildRules = (
 			);
@@ -291,6 +297,14 @@
 			files = (
 				E26945563DB69FD69BC8696A /* Assets.xcassets in Resources */,
 				28D2F91509ABAF3C07DE00A5 /* CLAUDE.md in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B42844A070DE3E40F1CB0DFC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				26B2B659B8E7B991C0753F8E /* CLAUDE.md in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -440,15 +454,17 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Focus Tilt Widget";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_FILE = FocusTiltWidget/Info.plist;
+				INFOPLIST_KEY_NSExtension_NSExtensionPointIdentifier = "com.apple.widgetkit-extension";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
+				MARKETING_VERSION = 2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.yourname.focustilt.widget;
 				PRODUCT_NAME = FocusTiltWidgetExtension;
 				SDKROOT = iphoneos;
@@ -541,15 +557,17 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Focus Tilt Widget";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_FILE = FocusTiltWidget/Info.plist;
+				INFOPLIST_KEY_NSExtension_NSExtensionPointIdentifier = "com.apple.widgetkit-extension";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
+				MARKETING_VERSION = 2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.yourname.focustilt.widget;
 				PRODUCT_NAME = FocusTiltWidgetExtension;
 				SDKROOT = iphoneos;

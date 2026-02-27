@@ -1,6 +1,7 @@
 import WidgetKit
 import SwiftUI
 
+@main
 struct FocusTiltWidgetBundle: WidgetBundle {
     var body: some Widget {
         FocusTiltTimerWidget()
