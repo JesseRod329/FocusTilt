@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		0A3230E784DD60A674398201 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30DDD7DCA81653FF0463A448 /* OnboardingView.swift */; };
 		0B81D10C0F20DE3A4C58577C /* Animations.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15FAB0729C0AF7996303E6DF /* Animations.swift */; };
+		10BB9D80B9AF2A8C5B2ABAE3 /* StoreManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 677866FCDCE999373BED35EB /* StoreManager.swift */; };
 		177E0D0376F7C364AF52BF96 /* GlassCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA328F2A6875CF0B398FA20E /* GlassCard.swift */; };
 		1E4E835BA3DB439D30F30DF9 /* LiveActivityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DB8A485A82F4529E3716A2B /* LiveActivityManager.swift */; };
 		2442057D81EFF8CE2760293A /* ModeBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = F053306DC25FCAC4C9BAC428 /* ModeBadge.swift */; };
@@ -30,6 +31,7 @@
 		A6CF149870B2291B773BB240 /* FocusTiltWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 77A1209216EF286E57C51CDC /* FocusTiltWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		B03FC6901654BB5FD372F2FA /* TiltIndicator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE4F5926C4C2D57390387FC /* TiltIndicator.swift */; };
 		C9B3B6A6584BC50E80635B4A /* TimerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 458F43B7B1C62267FF58358D /* TimerViewModel.swift */; };
+		D3CDABE4023AC0392038D026 /* PremiumUpgradeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD1CED60A4357BF19A5AE74C /* PremiumUpgradeView.swift */; };
 		D4645110EF56901CC4C9EE6B /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34A99740A1009802385598DC /* SettingsView.swift */; };
 		E26945563DB69FD69BC8696A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 350F92868D0A1650BEE69254 /* Assets.xcassets */; };
 		F0571EA95D1B7C5025583C23 /* TimerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A25350E56F2DB75F2467723 /* TimerView.swift */; };
@@ -75,6 +77,7 @@
 		5E261049F095B5162852C3C2 /* StatsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsView.swift; sourceTree = "<group>"; };
 		62413040E3CDAA33FDF16531 /* FocusTiltApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusTiltApp.swift; sourceTree = "<group>"; };
 		625191524FDA557D73FE0F81 /* UserSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserSettings.swift; sourceTree = "<group>"; };
+		677866FCDCE999373BED35EB /* StoreManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreManager.swift; sourceTree = "<group>"; };
 		6BE4F5926C4C2D57390387FC /* TiltIndicator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TiltIndicator.swift; sourceTree = "<group>"; };
 		6F6461325ABA4AD1BF98D962 /* SessionProgressDots.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionProgressDots.swift; sourceTree = "<group>"; };
 		70DC3E4CBA29C04F96FD5833 /* DesignTokens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignTokens.swift; sourceTree = "<group>"; };
@@ -84,6 +87,7 @@
 		9E2E58BE2FC0D2A3B290BF71 /* CircularProgressRing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CircularProgressRing.swift; sourceTree = "<group>"; };
 		A8C27FBA5A29B117862A6BCF /* Provider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Provider.swift; sourceTree = "<group>"; };
 		AA328F2A6875CF0B398FA20E /* GlassCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassCard.swift; sourceTree = "<group>"; };
+		AD1CED60A4357BF19A5AE74C /* PremiumUpgradeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PremiumUpgradeView.swift; sourceTree = "<group>"; };
 		BB9AE58F8EE8C79142B39A4E /* FocusSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusSession.swift; sourceTree = "<group>"; };
 		D1F49D3B6246EB8F1550EA8E /* FocusTilt.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = FocusTilt.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		D6D99D389B40964B380D3973 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -145,6 +149,7 @@
 				A5CEE0B5FAA501C51ACE3842 /* Design */,
 				BF45B8750ECC0FB4FA2C4DC0 /* Managers */,
 				1091C402883822E74443AE40 /* Models */,
+				7171832983D5A0AEDD07BA16 /* Store */,
 				5FF1BE6125FAFA7EDB81D117 /* Views */,
 			);
 			path = FocusTilt;
@@ -154,11 +159,20 @@
 			isa = PBXGroup;
 			children = (
 				30DDD7DCA81653FF0463A448 /* OnboardingView.swift */,
+				AD1CED60A4357BF19A5AE74C /* PremiumUpgradeView.swift */,
 				5E261049F095B5162852C3C2 /* StatsView.swift */,
 				0A25350E56F2DB75F2467723 /* TimerView.swift */,
 				0F63C1A7FDF03066CCAEA9CF /* Components */,
 			);
 			path = Views;
+			sourceTree = "<group>";
+		};
+		7171832983D5A0AEDD07BA16 /* Store */ = {
+			isa = PBXGroup;
+			children = (
+				677866FCDCE999373BED35EB /* StoreManager.swift */,
+			);
+			path = Store;
 			sourceTree = "<group>";
 		};
 		8CE3EAF969B0353670DE12C6 /* FocusTiltWidget */ = {
@@ -306,10 +320,12 @@
 				7036B77FC714BDFEFACF8AA5 /* LiveActivityManager.swift in Sources */,
 				2442057D81EFF8CE2760293A /* ModeBadge.swift in Sources */,
 				0A3230E784DD60A674398201 /* OnboardingView.swift in Sources */,
+				D3CDABE4023AC0392038D026 /* PremiumUpgradeView.swift in Sources */,
 				35FE17C0E96140E9DF3716C0 /* SessionProgressDots.swift in Sources */,
 				D4645110EF56901CC4C9EE6B /* SettingsView.swift in Sources */,
 				815714117026D770A51E3B5B /* SoundManager.swift in Sources */,
 				665B40CA1C4B07466F25039D /* StatsView.swift in Sources */,
+				10BB9D80B9AF2A8C5B2ABAE3 /* StoreManager.swift in Sources */,
 				B03FC6901654BB5FD372F2FA /* TiltIndicator.swift in Sources */,
 				8D13EF3D0840F1D00681331E /* TiltManager.swift in Sources */,
 				F0571EA95D1B7C5025583C23 /* TimerView.swift in Sources */,

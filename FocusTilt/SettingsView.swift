@@ -3,20 +3,27 @@ import AVFoundation
 
 struct SettingsView: View {
     @ObservedObject var timerVM: TimerViewModel
+    var storeManager: StoreManager? = nil
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @State private var showPremiumUpgrade = false
+
+    private var isPremium: Bool { storeManager?.isPremium ?? false }
 
     var body: some View {
         ZStack {
             Color.deepNavy.ignoresSafeArea()
 
             ScrollView {
-
                 VStack(spacing: FTSpacing.md) {
                     Text("SETTINGS")
                         .font(FTFont.sectionHeader)
                         .tracking(1.5)
                         .foregroundStyle(.white.opacity(0.5))
                         .padding(.top, FTSpacing.xl)
+
+                    if !isPremium {
+                        premiumBanner
+                    }
 
                     timerDurationsSection
                     soundSection
@@ -32,6 +39,42 @@ struct SettingsView: View {
             }
         }
         .onDisappear { timerVM.saveSettings() }
+        .sheet(isPresented: $showPremiumUpgrade) {
+            if let storeManager {
+                PremiumUpgradeView(storeManager: storeManager)
+            }
+        }
+    }
+
+    // MARK: - Premium Banner
+
+    private var premiumBanner: some View {
+        Button(action: { showPremiumUpgrade = true }) {
+            HStack(spacing: FTSpacing.xs) {
+                Image(systemName: "crown.fill")
+                    .foregroundStyle(Color.accentGold)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Upgrade to Premium")
+                        .font(.system(size: 16, weight: .semibold, design: .rounded))
+                        .foregroundStyle(.white)
+                    Text("Unlock all themes, sounds & stats")
+                        .font(FTFont.caption)
+                        .foregroundStyle(.white.opacity(0.5))
+                }
+                Spacer()
+                Image(systemName: "chevron.right")
+                    .foregroundStyle(.white.opacity(0.3))
+            }
+            .padding(FTSpacing.sm)
+            .background(
+                RoundedRectangle(cornerRadius: FTLayout.cardCornerRadius)
+                    .fill(.ultraThinMaterial)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: FTLayout.cardCornerRadius)
+                            .stroke(Color.accentGold.opacity(0.3), lineWidth: 1)
+                    )
+            )
+        }
     }
 
     // MARK: - Timer Durations
@@ -116,24 +159,38 @@ struct SettingsView: View {
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 80))], spacing: FTSpacing.xs) {
                 ForEach(TimerViewModel.AppTheme.allCases, id: \.self) { theme in
                     let colors = ModeColors.forMode(.work, theme: theme)
-                    Button(action: { timerVM.selectedTheme = theme }) {
+                    let isLocked = !isPremium && !StoreManager.freeThemes.contains(theme)
+                    Button(action: {
+                        if isLocked {
+                            showPremiumUpgrade = true
+                        } else {
+                            timerVM.selectedTheme = theme
+                        }
+                    }) {
                         VStack(spacing: FTSpacing.xxs) {
-                            Circle()
-                                .fill(
-                                    LinearGradient(
-                                        colors: [colors.primary, colors.secondary],
-                                        startPoint: .topLeading,
-                                        endPoint: .bottomTrailing
+                            ZStack {
+                                Circle()
+                                    .fill(
+                                        LinearGradient(
+                                            colors: [colors.primary, colors.secondary],
+                                            startPoint: .topLeading,
+                                            endPoint: .bottomTrailing
+                                        )
                                     )
-                                )
-                                .frame(width: 44, height: 44)
-                                .overlay(
-                                    Circle()
-                                        .stroke(Color.white, lineWidth: timerVM.selectedTheme == theme ? 2 : 0)
-                                )
+                                    .frame(width: 44, height: 44)
+                                    .overlay(
+                                        Circle()
+                                            .stroke(Color.white, lineWidth: timerVM.selectedTheme == theme ? 2 : 0)
+                                    )
+                                if isLocked {
+                                    Image(systemName: "lock.fill")
+                                        .font(.caption2)
+                                        .foregroundStyle(.white)
+                                }
+                            }
                             Text(theme.rawValue)
                                 .font(FTFont.caption)
-                                .foregroundStyle(.white.opacity(0.7))
+                                .foregroundStyle(.white.opacity(isLocked ? 0.4 : 0.7))
                         }
                     }
                 }

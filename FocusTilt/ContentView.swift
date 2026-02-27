@@ -4,6 +4,7 @@ import SwiftData
 struct ContentView: View {
     @StateObject private var timerVM = TimerViewModel()
     @StateObject private var tiltManager = TiltManager()
+    @StateObject private var storeManager = StoreManager()
     @AppStorage("hasSeenOnboarding") private var hasSeenOnboarding = false
     @State private var selectedTab: Tab = .timer
     @Environment(\.modelContext) private var modelContext
@@ -32,7 +33,7 @@ struct ContentView: View {
                 case .stats:
                     StatsView(timerVM: timerVM)
                 case .settings:
-                    SettingsView(timerVM: timerVM)
+                    SettingsView(timerVM: timerVM, storeManager: storeManager)
                 }
             }
 
