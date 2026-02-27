@@ -2,6 +2,7 @@ import SwiftUI
 import Combine
 import AVFoundation
 import SwiftData
+import ActivityKit
 
 class TimerViewModel: ObservableObject {
     @Published var timeRemaining: TimeInterval = 25 * 60
@@ -112,28 +113,49 @@ class TimerViewModel: ObservableObject {
         timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { _ in
             if self.timeRemaining > 0 {
                 self.timeRemaining -= 1
+                self.updateLiveActivity()
+                self.updateWidgetData()
             } else {
                 self.timerComplete()
             }
         }
+        startLiveActivity()
+        updateWidgetData()
     }
 
     func pauseTimer() {
         isRunning = false
         timer?.invalidate()
+        if #available(iOS 16.1, *) {
+            LiveActivityManager.shared.updateActivity(
+                mode: mode.rawValue,
+                endTime: Date().addingTimeInterval(timeRemaining),
+                progress: 1.0 - (timeRemaining / getDurationForCurrentMode()),
+                isRunning: false
+            )
+        }
+        updateWidgetData()
     }
 
     func resetTimer() {
         pauseTimer()
         sessionStartTime = nil
         timeRemaining = getDurationForCurrentMode()
+        if #available(iOS 16.1, *) {
+            LiveActivityManager.shared.endActivity()
+        }
+        updateWidgetData()
     }
 
     func switchMode(to newMode: TimerMode) {
         pauseTimer()
         sessionStartTime = nil
+        if #available(iOS 16.1, *) {
+            LiveActivityManager.shared.endActivity()
+        }
         mode = newMode
         timeRemaining = getDurationForCurrentMode()
+        updateWidgetData()
     }
 
     func toggleTimer() {
@@ -193,6 +215,38 @@ class TimerViewModel: ObservableObject {
         )
         modelContext.insert(session)
         try? modelContext.save()
+    }
+
+    // MARK: - Live Activity
+
+    private func startLiveActivity() {
+        if #available(iOS 16.1, *) {
+            let endTime = Date().addingTimeInterval(timeRemaining)
+            LiveActivityManager.shared.startActivity(mode: mode.rawValue, endTime: endTime)
+        }
+    }
+
+    private func updateLiveActivity() {
+        if #available(iOS 16.1, *) {
+            let total = getDurationForCurrentMode()
+            let progress = total > 0 ? 1.0 - (timeRemaining / total) : 0
+            LiveActivityManager.shared.updateActivity(
+                mode: mode.rawValue,
+                endTime: Date().addingTimeInterval(timeRemaining),
+                progress: progress,
+                isRunning: true
+            )
+        }
+    }
+
+    // MARK: - Widget Data
+
+    private func updateWidgetData() {
+        let defaults = UserDefaults(suiteName: "group.com.focustilt")
+        defaults?.set(mode.rawValue, forKey: "widgetMode")
+        defaults?.set(timeRemaining, forKey: "widgetTimeRemaining")
+        defaults?.set(isRunning, forKey: "widgetIsRunning")
+        defaults?.set(completedSessions, forKey: "widgetSessionsCompleted")
     }
 
     // MARK: - Theme Colors (legacy compat)

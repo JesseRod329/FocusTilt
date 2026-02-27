@@ -10,42 +10,79 @@
 		0A3230E784DD60A674398201 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30DDD7DCA81653FF0463A448 /* OnboardingView.swift */; };
 		0B81D10C0F20DE3A4C58577C /* Animations.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15FAB0729C0AF7996303E6DF /* Animations.swift */; };
 		177E0D0376F7C364AF52BF96 /* GlassCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA328F2A6875CF0B398FA20E /* GlassCard.swift */; };
+		1E4E835BA3DB439D30F30DF9 /* LiveActivityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DB8A485A82F4529E3716A2B /* LiveActivityManager.swift */; };
 		2442057D81EFF8CE2760293A /* ModeBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = F053306DC25FCAC4C9BAC428 /* ModeBadge.swift */; };
 		28D2F91509ABAF3C07DE00A5 /* CLAUDE.md in Resources */ = {isa = PBXBuildFile; fileRef = 1E0CD9314BE4D3D87E5AD561 /* CLAUDE.md */; };
 		2B4D97234105B5B65A6EFFF3 /* FocusSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB9AE58F8EE8C79142B39A4E /* FocusSession.swift */; };
 		35FE17C0E96140E9DF3716C0 /* SessionProgressDots.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F6461325ABA4AD1BF98D962 /* SessionProgressDots.swift */; };
 		3D90654C9E9FF82854519AB6 /* FocusTiltApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62413040E3CDAA33FDF16531 /* FocusTiltApp.swift */; };
+		457F095FC862E509C520CBD0 /* FocusTiltWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 026EDB04B4FFA49D1CBCBEF0 /* FocusTiltWidget.swift */; };
 		482E05B251DD6DA01EE7A9DA /* CircularProgressRing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E2E58BE2FC0D2A3B290BF71 /* CircularProgressRing.swift */; };
+		4E375E136F339FBE44623994 /* WidgetViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3496646631147A1C0F102B34 /* WidgetViews.swift */; };
 		66553C9792B5C7E972DB16B0 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6D99D389B40964B380D3973 /* ContentView.swift */; };
 		665B40CA1C4B07466F25039D /* StatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E261049F095B5162852C3C2 /* StatsView.swift */; };
+		7036B77FC714BDFEFACF8AA5 /* LiveActivityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DB8A485A82F4529E3716A2B /* LiveActivityManager.swift */; };
 		815714117026D770A51E3B5B /* SoundManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BAF5CE6306C6A304F231D59 /* SoundManager.swift */; };
 		8A495BE211E0335857FF24FF /* UserSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 625191524FDA557D73FE0F81 /* UserSettings.swift */; };
 		8D13EF3D0840F1D00681331E /* TiltManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4F2738826D437DB1CB1A97 /* TiltManager.swift */; };
 		8E66ABA976D8FF013D7EB36C /* DesignTokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70DC3E4CBA29C04F96FD5833 /* DesignTokens.swift */; };
+		9DD5B79BDB60121478EE6A3A /* Provider.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8C27FBA5A29B117862A6BCF /* Provider.swift */; };
+		A6CF149870B2291B773BB240 /* FocusTiltWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 77A1209216EF286E57C51CDC /* FocusTiltWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		B03FC6901654BB5FD372F2FA /* TiltIndicator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE4F5926C4C2D57390387FC /* TiltIndicator.swift */; };
 		C9B3B6A6584BC50E80635B4A /* TimerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 458F43B7B1C62267FF58358D /* TimerViewModel.swift */; };
 		D4645110EF56901CC4C9EE6B /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34A99740A1009802385598DC /* SettingsView.swift */; };
 		E26945563DB69FD69BC8696A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 350F92868D0A1650BEE69254 /* Assets.xcassets */; };
 		F0571EA95D1B7C5025583C23 /* TimerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A25350E56F2DB75F2467723 /* TimerView.swift */; };
+		F5E347F1C368E1062DC7EC43 /* FocusTiltLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 941FCD0293645D2F0F2FA657 /* FocusTiltLiveActivity.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		B772E4B3EEA519A77C976645 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 7C732876F034D4AFFF11FADE /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1B35E0D4774DEA6F3B25300E;
+			remoteInfo = FocusTiltWidgetExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		851D8FFB7BE3B904DC19EFB9 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				A6CF149870B2291B773BB240 /* FocusTiltWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		026EDB04B4FFA49D1CBCBEF0 /* FocusTiltWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusTiltWidget.swift; sourceTree = "<group>"; };
 		0A25350E56F2DB75F2467723 /* TimerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerView.swift; sourceTree = "<group>"; };
 		15FAB0729C0AF7996303E6DF /* Animations.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Animations.swift; sourceTree = "<group>"; };
 		1E0CD9314BE4D3D87E5AD561 /* CLAUDE.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = CLAUDE.md; sourceTree = "<group>"; };
 		2BAF5CE6306C6A304F231D59 /* SoundManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundManager.swift; sourceTree = "<group>"; };
 		30DDD7DCA81653FF0463A448 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		3496646631147A1C0F102B34 /* WidgetViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetViews.swift; sourceTree = "<group>"; };
 		34A99740A1009802385598DC /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		350F92868D0A1650BEE69254 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		458F43B7B1C62267FF58358D /* TimerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerViewModel.swift; sourceTree = "<group>"; };
+		5DB8A485A82F4529E3716A2B /* LiveActivityManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveActivityManager.swift; sourceTree = "<group>"; };
 		5E261049F095B5162852C3C2 /* StatsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsView.swift; sourceTree = "<group>"; };
 		62413040E3CDAA33FDF16531 /* FocusTiltApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusTiltApp.swift; sourceTree = "<group>"; };
 		625191524FDA557D73FE0F81 /* UserSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserSettings.swift; sourceTree = "<group>"; };
 		6BE4F5926C4C2D57390387FC /* TiltIndicator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TiltIndicator.swift; sourceTree = "<group>"; };
 		6F6461325ABA4AD1BF98D962 /* SessionProgressDots.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionProgressDots.swift; sourceTree = "<group>"; };
 		70DC3E4CBA29C04F96FD5833 /* DesignTokens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignTokens.swift; sourceTree = "<group>"; };
+		77A1209216EF286E57C51CDC /* FocusTiltWidgetExtension.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = FocusTiltWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		7C4F2738826D437DB1CB1A97 /* TiltManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TiltManager.swift; sourceTree = "<group>"; };
+		941FCD0293645D2F0F2FA657 /* FocusTiltLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusTiltLiveActivity.swift; sourceTree = "<group>"; };
 		9E2E58BE2FC0D2A3B290BF71 /* CircularProgressRing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CircularProgressRing.swift; sourceTree = "<group>"; };
+		A8C27FBA5A29B117862A6BCF /* Provider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Provider.swift; sourceTree = "<group>"; };
 		AA328F2A6875CF0B398FA20E /* GlassCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassCard.swift; sourceTree = "<group>"; };
 		BB9AE58F8EE8C79142B39A4E /* FocusSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusSession.swift; sourceTree = "<group>"; };
 		D1F49D3B6246EB8F1550EA8E /* FocusTilt.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = FocusTilt.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -80,6 +117,7 @@
 			isa = PBXGroup;
 			children = (
 				D1F49D3B6246EB8F1550EA8E /* FocusTilt.app */,
+				77A1209216EF286E57C51CDC /* FocusTiltWidgetExtension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -88,6 +126,7 @@
 			isa = PBXGroup;
 			children = (
 				5D063310ADE8BEDCA42E9D87 /* FocusTilt */,
+				8CE3EAF969B0353670DE12C6 /* FocusTiltWidget */,
 				28A9358F8BA26BD31D2B1C20 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -122,6 +161,17 @@
 			path = Views;
 			sourceTree = "<group>";
 		};
+		8CE3EAF969B0353670DE12C6 /* FocusTiltWidget */ = {
+			isa = PBXGroup;
+			children = (
+				941FCD0293645D2F0F2FA657 /* FocusTiltLiveActivity.swift */,
+				026EDB04B4FFA49D1CBCBEF0 /* FocusTiltWidget.swift */,
+				A8C27FBA5A29B117862A6BCF /* Provider.swift */,
+				3496646631147A1C0F102B34 /* WidgetViews.swift */,
+			);
+			path = FocusTiltWidget;
+			sourceTree = "<group>";
+		};
 		A5CEE0B5FAA501C51ACE3842 /* Design */ = {
 			isa = PBXGroup;
 			children = (
@@ -134,6 +184,7 @@
 		BF45B8750ECC0FB4FA2C4DC0 /* Managers */ = {
 			isa = PBXGroup;
 			children = (
+				5DB8A485A82F4529E3716A2B /* LiveActivityManager.swift */,
 				2BAF5CE6306C6A304F231D59 /* SoundManager.swift */,
 			);
 			path = Managers;
@@ -142,16 +193,35 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		1B35E0D4774DEA6F3B25300E /* FocusTiltWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4A321538E958236FF30737D5 /* Build configuration list for PBXNativeTarget "FocusTiltWidgetExtension" */;
+			buildPhases = (
+				051A5F9EC291E7B62B5231E5 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FocusTiltWidgetExtension;
+			packageProductDependencies = (
+			);
+			productName = FocusTiltWidgetExtension;
+			productReference = 77A1209216EF286E57C51CDC /* FocusTiltWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		744F552B4EEBE4679C8EFC15 /* FocusTilt */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 63C6D4C5DD2CFBD67EAFB40D /* Build configuration list for PBXNativeTarget "FocusTilt" */;
 			buildPhases = (
 				42E4D11257EFCF6735DE0B2D /* Sources */,
 				23D60B623DAB8BD5AD3978AE /* Resources */,
+				851D8FFB7BE3B904DC19EFB9 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				CAD81792372C7181BF41FC0D /* PBXTargetDependency */,
 			);
 			name = FocusTilt;
 			packageProductDependencies = (
@@ -169,6 +239,9 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
+					1B35E0D4774DEA6F3B25300E = {
+						ProvisioningStyle = Automatic;
+					};
 					744F552B4EEBE4679C8EFC15 = {
 						ProvisioningStyle = Automatic;
 					};
@@ -189,6 +262,7 @@
 			projectRoot = "";
 			targets = (
 				744F552B4EEBE4679C8EFC15 /* FocusTilt */,
+				1B35E0D4774DEA6F3B25300E /* FocusTiltWidgetExtension */,
 			);
 		};
 /* End PBXProject section */
@@ -206,6 +280,18 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		051A5F9EC291E7B62B5231E5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F5E347F1C368E1062DC7EC43 /* FocusTiltLiveActivity.swift in Sources */,
+				457F095FC862E509C520CBD0 /* FocusTiltWidget.swift in Sources */,
+				1E4E835BA3DB439D30F30DF9 /* LiveActivityManager.swift in Sources */,
+				9DD5B79BDB60121478EE6A3A /* Provider.swift in Sources */,
+				4E375E136F339FBE44623994 /* WidgetViews.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		42E4D11257EFCF6735DE0B2D /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -217,6 +303,7 @@
 				2B4D97234105B5B65A6EFFF3 /* FocusSession.swift in Sources */,
 				3D90654C9E9FF82854519AB6 /* FocusTiltApp.swift in Sources */,
 				177E0D0376F7C364AF52BF96 /* GlassCard.swift in Sources */,
+				7036B77FC714BDFEFACF8AA5 /* LiveActivityManager.swift in Sources */,
 				2442057D81EFF8CE2760293A /* ModeBadge.swift in Sources */,
 				0A3230E784DD60A674398201 /* OnboardingView.swift in Sources */,
 				35FE17C0E96140E9DF3716C0 /* SessionProgressDots.swift in Sources */,
@@ -233,6 +320,14 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		CAD81792372C7181BF41FC0D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1B35E0D4774DEA6F3B25300E /* FocusTiltWidgetExtension */;
+			targetProxy = B772E4B3EEA519A77C976645 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
 		0BDDC07AC23604FDF5C0BD5D /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -241,7 +336,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = FocusTilt/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
@@ -249,7 +344,8 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 2.0;
+				NSSupportsLiveActivities = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = com.yourname.focustilt;
 				PRODUCT_NAME = "Focus Tilt";
 				SDKROOT = iphoneos;
@@ -320,6 +416,27 @@
 			};
 			name = Debug;
 		};
+		6096B576DBF425C924EC568E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Focus Tilt Widget";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.yourname.focustilt.widget;
+				PRODUCT_NAME = FocusTiltWidgetExtension;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
 		6E6D7A82C4C2799CE2CB8FE5 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -382,7 +499,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = FocusTilt/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
@@ -390,9 +507,31 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 2.0;
+				NSSupportsLiveActivities = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = com.yourname.focustilt;
 				PRODUCT_NAME = "Focus Tilt";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		DA58C5233611FC1393FFDEEB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Focus Tilt Widget";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.yourname.focustilt.widget;
+				PRODUCT_NAME = FocusTiltWidgetExtension;
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -402,6 +541,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		4A321538E958236FF30737D5 /* Build configuration list for PBXNativeTarget "FocusTiltWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6096B576DBF425C924EC568E /* Debug */,
+				DA58C5233611FC1393FFDEEB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		63C6D4C5DD2CFBD67EAFB40D /* Build configuration list for PBXNativeTarget "FocusTilt" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
