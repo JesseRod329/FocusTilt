@@ -32,6 +32,7 @@
 		B03FC6901654BB5FD372F2FA /* TiltIndicator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BE4F5926C4C2D57390387FC /* TiltIndicator.swift */; };
 		C9B3B6A6584BC50E80635B4A /* TimerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 458F43B7B1C62267FF58358D /* TimerViewModel.swift */; };
 		D3CDABE4023AC0392038D026 /* PremiumUpgradeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD1CED60A4357BF19A5AE74C /* PremiumUpgradeView.swift */; };
+		D440F93564D680384008ED8C /* AppIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DA19BBBA75BE9868F76311F /* AppIntents.swift */; };
 		D4645110EF56901CC4C9EE6B /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34A99740A1009802385598DC /* SettingsView.swift */; };
 		E26945563DB69FD69BC8696A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 350F92868D0A1650BEE69254 /* Assets.xcassets */; };
 		F0571EA95D1B7C5025583C23 /* TimerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A25350E56F2DB75F2467723 /* TimerView.swift */; };
@@ -73,6 +74,7 @@
 		34A99740A1009802385598DC /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		350F92868D0A1650BEE69254 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		458F43B7B1C62267FF58358D /* TimerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerViewModel.swift; sourceTree = "<group>"; };
+		5DA19BBBA75BE9868F76311F /* AppIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppIntents.swift; sourceTree = "<group>"; };
 		5DB8A485A82F4529E3716A2B /* LiveActivityManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveActivityManager.swift; sourceTree = "<group>"; };
 		5E261049F095B5162852C3C2 /* StatsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsView.swift; sourceTree = "<group>"; };
 		62413040E3CDAA33FDF16531 /* FocusTiltApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusTiltApp.swift; sourceTree = "<group>"; };
@@ -111,6 +113,7 @@
 		1091C402883822E74443AE40 /* Models */ = {
 			isa = PBXGroup;
 			children = (
+				5DA19BBBA75BE9868F76311F /* AppIntents.swift */,
 				BB9AE58F8EE8C79142B39A4E /* FocusSession.swift */,
 				625191524FDA557D73FE0F81 /* UserSettings.swift */,
 			);
@@ -311,6 +314,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				0B81D10C0F20DE3A4C58577C /* Animations.swift in Sources */,
+				D440F93564D680384008ED8C /* AppIntents.swift in Sources */,
 				482E05B251DD6DA01EE7A9DA /* CircularProgressRing.swift in Sources */,
 				66553C9792B5C7E972DB16B0 /* ContentView.swift in Sources */,
 				8E66ABA976D8FF013D7EB36C /* DesignTokens.swift in Sources */,
